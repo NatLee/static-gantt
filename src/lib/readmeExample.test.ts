@@ -5,18 +5,18 @@ import { parseMermaid } from './mermaidParser';
 import { computeSchedule } from './scheduler';
 import { offsetToISO } from './dateUtils';
 
-// The README's Mermaid example is meant to be pasted into the app, so it is checked here.
-const readme = readFileSync(fileURLToPath(new URL('../../README.md', import.meta.url)), 'utf8');
-const ganttBlock = [...readme.matchAll(/```mermaid\n([\s\S]*?)```/g)]
+// The Mermaid example in docs/usage.md is meant to be pasted into the app, so it is checked here.
+const usageDoc = readFileSync(fileURLToPath(new URL('../../docs/usage.md', import.meta.url)), 'utf8');
+const ganttBlock = [...usageDoc.matchAll(/```mermaid\n([\s\S]*?)```/g)]
   .map(m => m[1])
   .find(block => block.trimStart().startsWith('gantt'));
 
-describe('README Mermaid example', () => {
+describe('Mermaid example in the docs', () => {
   it('is there', () => {
     expect(ganttBlock).toBeDefined();
   });
 
-  it('parses into the tasks and milestone the README describes', () => {
+  it('parses into the tasks and milestone the page describes', () => {
     const { tasks, milestones } = parseMermaid(ganttBlock!);
     expect(tasks.map(t => t.id)).toEqual(['d1', 'd2', 'b1', 'b2', 'b3']);
     expect(tasks.find(t => t.id === 'b3')!.after).toBe('b1,b2');
